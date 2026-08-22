@@ -1,0 +1,183 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Editar obra - M.O.F.</title>
+
+    <link rel="stylesheet" href="{% static 'obras/css/estilos.css' %}">
+
+</head>
+
+<body>
+
+    <!-- =====================================================
+         ENCABEZADO
+         ===================================================== -->
+
+    <header>
+
+        <div class="contenedor">
+
+            <h1>M.O.F.</h1>
+
+            <p>Mi Obrero Favorito</p>
+
+        </div>
+
+    </header>
+
+
+    <!-- =====================================================
+         CONTENIDO PRINCIPAL
+         ===================================================== -->
+
+    <main class="contenedor">
+
+        <section>
+
+            <h2>Editar obra</h2>
+
+            <p>
+                Modificación de los datos de la obra.
+            </p>
+
+        </section>
+
+
+        <!-- =================================================
+             FORMULARIO
+             ================================================= -->
+
+        <section>
+
+            <form method="POST">
+
+                {% csrf_token %}
+
+                <div>
+
+                    <label for="id_nombre">
+                        Nombre de la obra
+                    </label>
+
+                    {{ form.nombre }}
+
+                </div>
+
+
+                <div>
+
+                    <label for="id_expediente">
+                        Expediente
+                    </label>
+
+                    {{ form.expediente }}
+
+                </div>
+
+
+                <div>
+
+                    <label for="id_ubicacion">
+                        Ubicación
+                    </label>
+
+                    {{ form.ubicacion }}
+
+                </div>
+
+
+                <div>
+
+                    <label for="id_estado">
+                        Estado
+                    </label>
+
+                    {{ form.estado }}
+
+                </div>
+
+
+                <div>
+
+                    <label for="id_descripcion">
+                        Descripción
+                    </label>
+
+                    {{ form.descripcion }}
+
+                </div>
+
+
+                <div>
+
+                    <label for="id_presupuesto">
+                        Presupuesto
+                    </label>
+
+                    {{ form.presupuesto }}
+
+                </div>
+
+
+                <div>
+
+                    <label for="id_fecha_inicio">
+                        Fecha de inicio
+                    </label>
+
+                    {{ form.fecha_inicio }}
+
+                </div>
+
+
+                <div>
+
+                    <label for="id_fecha_finalizacion">
+                        Fecha de finalización
+                    </label>
+
+                    {{ form.fecha_finalizacion }}
+
+                </div>
+
+
+                <!-- =========================================
+                     BOTONES
+                     ========================================= -->
+
+                <div>
+
+                    <button type="submit">
+                        Guardar cambios
+                    </button>
+
+                    <a href="{% url 'detalle_obra' obra.id %}">
+                        Cancelar
+                    </a>
+
+                </div>
+
+            </form>
+
+        </section>
+
+    </main>
+
+
+    <!-- =====================================================
+         JAVASCRIPT
+         ===================================================== -->
+
+    <script src="{% static 'obras/js/app.js' %}"></script>
+
+</body>
+
+</html>

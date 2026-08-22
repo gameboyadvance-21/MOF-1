@@ -1,0 +1,249 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Obras - M.O.F.</title>
+
+    <link rel="stylesheet" href="{% static 'obras/css/estilos.css' %}">
+
+</head>
+
+<body>
+
+    <!-- =====================================================
+         ENCABEZADO
+         ===================================================== -->
+
+    <header>
+
+        <div class="contenedor">
+
+            <h1>M.O.F.</h1>
+
+            <p>Mi Obrero Favorito</p>
+
+        </div>
+
+    </header>
+
+
+    <!-- =====================================================
+         CONTENIDO PRINCIPAL
+         ===================================================== -->
+
+    <main class="contenedor">
+
+        <section>
+
+            <h2>Obras municipales</h2>
+
+            <p>
+                Listado de obras registradas en el sistema.
+            </p>
+
+        </section>
+
+
+        <!-- =================================================
+             ACCIONES
+             ================================================= -->
+
+        <section>
+
+            <a href="{% url 'crear_obra' %}">
+                + Registrar nueva obra
+            </a>
+
+        </section>
+
+
+        <!-- =================================================
+             BUSCADOR
+             ================================================= -->
+
+        <section>
+
+            <form method="GET">
+
+                <label for="buscar">
+                    Buscar obra
+                </label>
+
+                <input
+                    type="text"
+                    id="buscar"
+                    name="buscar"
+                    placeholder="Nombre, expediente o ubicación..."
+                    value="{{ busqueda }}"
+                >
+
+                <button type="submit">
+                    Buscar
+                </button>
+
+            </form>
+
+        </section>
+
+
+        <!-- =================================================
+             TABLA DE OBRAS
+             ================================================= -->
+
+        <section>
+
+            <table>
+
+                <thead>
+
+                    <tr>
+
+                        <th>ID</th>
+
+                        <th>Obra</th>
+
+                        <th>Expediente</th>
+
+                        <th>Ubicación</th>
+
+                        <th>Estado</th>
+
+                        <th>Presupuesto</th>
+
+                        <th>Acciones</th>
+
+                    </tr>
+
+                </thead>
+
+
+                <tbody>
+
+                    {% for obra in obras %}
+
+                    <tr>
+
+                        <td>
+                            {{ obra.id }}
+                        </td>
+
+                        <td>
+                            {{ obra.nombre }}
+                        </td>
+
+                        <td>
+                            {{ obra.expediente }}
+                        </td>
+
+                        <td>
+                            {{ obra.ubicacion }}
+                        </td>
+
+                        <td>
+                            {{ obra.estado }}
+                        </td>
+
+                        <td>
+                            ${{ obra.presupuesto }}
+                        </td>
+
+                        <td>
+
+                            <a href="{% url 'detalle_obra' obra.id %}">
+                                Ver
+                            </a>
+
+                            <a href="{% url 'editar_obra' obra.id %}">
+                                Editar
+                            </a>
+
+                        </td>
+
+                    </tr>
+
+                    {% empty %}
+
+                    <tr>
+
+                        <td colspan="7">
+
+                            No se encontraron obras.
+
+                        </td>
+
+                    </tr>
+
+                    {% endfor %}
+
+                </tbody>
+
+            </table>
+
+        </section>
+
+
+        <!-- =================================================
+             PAGINACIÓN
+             ================================================= -->
+
+        <section>
+
+            {% if obras.has_previous %}
+
+                <a href="?pagina={{ obras.previous_page_number }}">
+                    ← Anterior
+                </a>
+
+            {% endif %}
+
+
+            <span>
+
+                Página {{ obras.number }}
+                de {{ obras.paginator.num_pages }}
+
+            </span>
+
+
+            {% if obras.has_next %}
+
+                <a href="?pagina={{ obras.next_page_number }}">
+                    Siguiente →
+                </a>
+
+            {% endif %}
+
+        </section>
+
+
+        <!-- =================================================
+             VOLVER AL INICIO
+             ================================================= -->
+
+        <section>
+
+            <a href="{% url 'inicio' %}">
+                ← Volver al inicio
+            </a>
+
+        </section>
+
+    </main>
+
+
+    <!-- =====================================================
+         JAVASCRIPT
+         ===================================================== -->
+
+    <script src="{% static 'obras/js/app.js' %}"></script>
+
+</body>
+
+</html>

@@ -1,0 +1,164 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Inicio - M.O.F.</title>
+
+    <link rel="stylesheet" href="{% static 'obras/css/estilos.css' %}">
+
+</head>
+
+<body>
+
+    <!-- =====================================================
+         ENCABEZADO
+         ===================================================== -->
+
+    <header>
+
+        <div class="contenedor">
+
+            <h1>M.O.F.</h1>
+
+            <p>Mi Obrero Favorito</p>
+
+        </div>
+
+    </header>
+
+
+    <!-- =====================================================
+         CONTENIDO PRINCIPAL
+         ===================================================== -->
+
+    <main class="contenedor">
+
+        <section>
+
+            <h2>Panel principal</h2>
+
+            <p>
+                Bienvenido al sistema de gestión de obras.
+            </p>
+
+        </section>
+
+
+        <!-- =================================================
+             RESUMEN
+             ================================================= -->
+
+        <section>
+
+            <h3>Resumen de obras</h3>
+
+            <div>
+
+                <article>
+
+                    <h4>Total de obras</h4>
+
+                    <p>
+                        {{ total_obras }}
+                    </p>
+
+                </article>
+
+
+                <article>
+
+                    <h4>Obras en ejecución</h4>
+
+                    <p>
+                        {{ obras_ejecucion }}
+                    </p>
+
+                </article>
+
+
+                <article>
+
+                    <h4>Obras finalizadas</h4>
+
+                    <p>
+                        {{ obras_finalizadas }}
+                    </p>
+
+                </article>
+
+
+                <article>
+
+                    <h4>Obras pendientes</h4>
+
+                    <p>
+                        {{ obras_pendientes }}
+                    </p>
+
+                </article>
+
+            </div>
+
+        </section>
+
+
+        <!-- =================================================
+             ACCESOS RÁPIDOS
+             ================================================= -->
+
+        <section>
+
+            <h3>Accesos rápidos</h3>
+
+            <div>
+
+                <a href="{% url 'lista_obras' %}">
+                    Ver obras
+                </a>
+
+                <a href="{% url 'crear_obra' %}">
+                    Registrar nueva obra
+                </a>
+
+            </div>
+
+        </section>
+
+
+        <!-- =================================================
+             INFORMACIÓN DEL SISTEMA
+             ================================================= -->
+
+        <section>
+
+            <h3>Información</h3>
+
+            <p>
+                Sistema M.O.F. - Mi Obrero Favorito
+            </p>
+
+            <p>
+                Gestión y seguimiento de obras municipales.
+            </p>
+
+        </section>
+
+    </main>
+
+
+    <!-- =====================================================
+         JAVASCRIPT
+         ===================================================== -->
+
+    <script src="{% static 'obras/js/app.js' %}"></script>
+
+</body>
+
+</html>
