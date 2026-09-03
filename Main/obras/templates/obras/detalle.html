@@ -1,0 +1,144 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Detalle de obra - M.O.F.</title>
+
+    <link rel="stylesheet" href="{% static 'obras/css/estilos.css' %}">
+
+</head>
+
+<body>
+
+    <!-- =====================================================
+         ENCABEZADO
+         ===================================================== -->
+
+    <header>
+
+        <div class="contenedor">
+
+            <h1>M.O.F.</h1>
+
+            <p>Mi Obrero Favorito</p>
+
+        </div>
+
+    </header>
+
+
+    <!-- =====================================================
+         CONTENIDO PRINCIPAL
+         ===================================================== -->
+
+    <main class="contenedor">
+
+        <section>
+
+            <h2>{{ obra.nombre }}</h2>
+
+            <p>
+                Información detallada de la obra.
+            </p>
+
+        </section>
+
+
+        <!-- =================================================
+             INFORMACIÓN GENERAL
+             ================================================= -->
+
+        <section>
+
+            <h3>Información general</h3>
+
+            <p>
+                <strong>Expediente:</strong>
+                {{ obra.expediente }}
+            </p>
+
+            <p>
+                <strong>Ubicación:</strong>
+                {{ obra.ubicacion }}
+            </p>
+
+            <p>
+                <strong>Estado:</strong>
+                {{ obra.estado }}
+            </p>
+
+            <p>
+                <strong>Descripción:</strong>
+                {{ obra.descripcion }}
+            </p>
+
+        </section>
+
+
+        <!-- =================================================
+             INFORMACIÓN ECONÓMICA
+             ================================================= -->
+
+        <section>
+
+            <h3>Información económica</h3>
+
+            <p>
+                <strong>Presupuesto:</strong>
+                ${{ obra.presupuesto }}
+            </p>
+
+        </section>
+
+
+        <!-- =================================================
+             FECHAS
+             ================================================= -->
+
+        <section>
+
+            <h3>Fechas</h3>
+
+            <p>
+                <strong>Inicio:</strong>
+                {{ obra.fecha_inicio }}
+            </p>
+
+            <p>
+                <strong>Finalización:</strong>
+                {{ obra.fecha_finalizacion }}
+            </p>
+
+        </section>
+
+
+        <!-- =================================================
+             ACCIONES
+             ================================================= -->
+
+        <section>
+
+            <a href="{% url 'lista_obras' %}">
+                ← Volver a las obras
+            </a>
+
+        </section>
+
+    </main>
+
+
+    <!-- =====================================================
+         JAVASCRIPT
+         ===================================================== -->
+
+    <script src="{% static 'obras/js/app.js' %}"></script>
+
+</body>
+
+</html>
